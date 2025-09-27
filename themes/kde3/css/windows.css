@@ -1,0 +1,42 @@
+
+:host .min, .max, .close, .title {
+    top: -19px;
+    position: absolute;
+    width: 17px;
+    height: 17px;
+}
+
+:host .min {
+    right: 43px;
+    background-image: url("../imgs/min.png");
+}
+
+:host .max {
+    right: 25px;
+    background-image: url("../imgs/max.png");
+}
+
+:host .close {
+    right: 7px;
+    background-image: url("../imgs/close.png");
+}
+
+:host .title {
+    font-size: 14px;
+    left: 7px;
+    color: #fff;
+    text-wrap: nowrap;
+}
+
+:host {
+    position: relative;
+    border-top: 23px solid;
+    border-right: 4px solid;
+    border-left: 4px solid;
+    border-bottom: 4px solid;
+    border-image: url("../imgs/kde_window_border.png");
+    /* top | right | bottom | left */
+    border-image-slice: 23 4 2 4;
+    background-color: #edeff1;
+    border-radius: 15px;
+}

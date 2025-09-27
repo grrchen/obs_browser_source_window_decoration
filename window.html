@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <!--
+        <script src="brython/3.13.1/brython.js"></script>
+        <script src="brython/3.13.1/brython_stdlib.js"></script>
+        -->
+        <script src="brython/development/brython.js"></script>
+        <script src="brython/development/brython_stdlib.js"></script>
+        <!--
+        <script src="https://raw.githack.com/brython-dev/brython/master/www/src/brython.js"
+                crossorigin="anonymous">
+        </script>
+        <script src="https://raw.githack.com/brython-dev/brython/master/www/src/brython_stdlib.js"
+                crossorigin="anonymous">
+        </script>
+        -->
+        <style>
+            html {
+                height: 100%;
+            }
+             body {
+                margin: 0;
+                padding: 25px;
+                box-sizing: border-box;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 18px;
+            }
+
+        </style>
+        <title>OBS Window Decoration</title>
+    </head>
+    <body>
+        <script type="text/python">
+import os
+from browser import window, bind, document, console, webcomponent, html
+import javascript
+
+from utils import load_template, get_theme
+
+search_params = window.URLSearchParams.new(window.location.search)
+
+
+class Window:
+
+    _css: str = "windows.css"
+    tag: str = "ui-window"
+    _template_name: str = "window.html"
+    _template_id = "template_window"
+
+    def __init__(self):
+        self.shadow = self.attachShadow({'mode': 'open'})
+        theme: str = get_theme()
+        if self._template_name is not None:
+            load_template(os.path.join("themes", theme, "templates", self._template_name))
+        self.shadow <= html.LINK(rel="stylesheet", href=os.path.join("themes", theme, "css", self._css))
+
+    def connectedCallback(self):
+        template = document.getElementById(self._template_id)
+        template_clone = template.content.cloneNode(True)
+
+        window_name = search_params.get("title")
+        if window_name is javascript.NULL:
+            window_name = "window"
+
+        title_element = template_clone.querySelector(".title")
+        title_element.text = window_name
+
+        self.shadow <= template_clone
+
+webcomponent.define(Window.tag, Window)
+        </script>
+        <ui-window style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box;">
+        </ui-window>
+    </body>
+</html>
